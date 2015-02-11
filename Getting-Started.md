@@ -38,9 +38,11 @@ Project/
     /index.html
   /dev
 ```
-1) Create a folder 'tasks' in your root project directory
-2) In 'tasks', create html.js
-3) Start by adding the following setup code to html.js
+In this example, we're going to create a task which copies all *.html files from src into dev.
+
+1) Create a folder 'tasks' in your root project directory  
+2) In 'tasks', create html.js  
+3) Start by adding the following setup code to html.js  
 ```
 var ptr = require('promise-task-runner')
     , PromiseTask = ptr.PromiseTask
