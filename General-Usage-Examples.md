@@ -1,5 +1,5 @@
 # General Usage Examples
- - The intent of this page is to cover usage scenarios that ptr was built to handle.  This page will contain small, isolated, contrived examples in order to explain specific functionality.  The examples are ordered in ascending complexity, introducing features one at a time.
+The intent of this page is to cover usage scenarios that ptr was built to handle.  This page will contain small, isolated, contrived examples in order to explain specific functionality.  The examples are ordered in ascending complexity, introducing features one at a time.
 
 ##Example List
 1. [Creating a task](https://github.com/olsonpm/promise-task-runner/wiki/Getting-Started#so-lets-create-a-task)
@@ -114,3 +114,19 @@ Note: to pass in multiple cli variables, you'd use the format:
 ```
 $ ptr run-task taskname "argName1=argVal1" "argName2=argVal2"
 ```
+
+To explain how the above works, it's easiest to show the following
+```
+$ ptr run-task -h
+
+  Usage: run-task [options] <taskName> [globalTaskArgs...]
+
+  runs a task defined in ./task-manager
+
+  Options:
+
+    -h, --help                output usage information
+    -d, --task-dir [taskDir]  task directory
+    -q, --quiet               don't display success message
+```
+So following &lt;taskName&gt; is a variadic argument globalTaskArgs.  Ptr parses each argument via String.split using '=' as a delimiter.  Currently there is no escape functionality for arguments that contain the equals symbol.  Please raise an issue if that's functionality you need, or even better send a PR.
