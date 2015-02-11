@@ -73,7 +73,7 @@ module.exports = ptc;
 $ ptr run-task copyHtml
 Finished running task 'copyHtml' in 0.192 seconds
 ```
-You should now see dev/index.html!
+You have just conceived dev/index.html.
 
 ###Quick note
-The CLI library uses [commander](https://github.com/tj/commander.js), so feel free to browse their library for any questions related to command-line usage.  For the most part "ptr -h" and "ptr <command> -h" should give you everything you need to know.
+The CLI is built using [commander](https://github.com/tj/commander.js), so feel free to browse their library for any questions related to command-line usage.  For the most part "ptr -h" and "ptr <command> -h" should give you everything you need to know.
