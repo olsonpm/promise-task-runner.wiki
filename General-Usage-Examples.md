@@ -5,9 +5,10 @@ The intent of this page is to cover usage scenarios that ptr was built to handle
 1. [Creating a task](https://github.com/olsonpm/promise-task-runner/wiki/Getting-Started#so-lets-create-a-task)
 2. [Task with dependencies](#Task-with-dependencies)
 3. [Task that reads a command-line argument](#Task that reads a command-line argument)
+4. [Task that reads a result from depended task](#Task that reads a result from depended task)
 
 ## Task with dependencies
-Note: The below example can be cloned
+The below example can be cloned
 ```
 git clone https://github.com/olsonpm/promise-task-runner-ex2.git
 ```
@@ -65,7 +66,7 @@ You will notice that running clean by itself results in an empty dev directory. 
 
 
 ## Task that reads a command-line argument
-Note: The below example can be cloned
+The below example can be cloned
 ```
 git clone https://github.com/olsonpm/promise-task-runner-ex3.git
 ```
@@ -130,3 +131,85 @@ $ ptr run-task -h
     -q, --quiet               don't display success message
 ```
 So following &lt;taskName&gt; is a variadic argument globalTaskArgs.  Ptr parses each argument via String.split using '=' as a delimiter.  Currently there is no escape functionality for arguments that contain the equals symbol.  Please raise an issue if that's functionality you need, or even better send a PR.
+
+## Task that reads a result from depended task
+The below example can be cloned
+```
+git clone https://github.com/olsonpm/promise-task-runner-ex4.git
+```
+This example builds off the code in [example 2](#Task-with-dependencies).
+
+Summary: We're going to create a couple test functions, then create a task which calls a test and passes its result down to any depended task.
+
+1) We're not going to use the tasks from example 2, so go ahead and delete them now.  
+2) To start, let's create a couple contrived tests and place them before your tasks
+```
+var myTests = {
+    test1: t1
+    , test2: t2
+};
+
+function t1() {
+    return 'passed';
+}
+
+function t2() {
+    return 'failed';
+}
+```
+3) Create a task 'test'
+```
+var test = new PromiseTask()
+    .id('test')
+    .task(function() {
+        var self = this;
+        return bRimraf('dev')
+            .then(function() {
+                var testToRun = self.globalArgs().testToRun;
+                return myTests[testToRun]();
+            });
+    });
+```
+'test' checks for a command line argument "testToRun" and runs that test, passing the result down.
+
+4) And another task 'deploy'
+```
+var deploy = new PromiseTask()
+    .id('deploy')
+    .dependencies(test)
+    .task(function(resultsArray) {
+        var env = this.globalArgs().env;
+        if (env === 'prod' && resultsArray[0] === 'failed') {
+            console.log('Test failed, not deploying to ' + env);
+        } else {
+            console.log('Deployed to ' + env);
+        }
+    });
+```
+'deploy' checks for a command line argument 'env'.  If it's equal to prod and the test failed, then we shouldn't deploy to the prod environment.  
+You'll see we access the results via a resultsArray which contain results positionally respective to the dependencies declaration.  The following explains by example:
+```
+var task1 = new PromiseTask()
+	.id('task1')
+	.dependencies(dependedTask1, dependedTask2)
+	.task(function(resultsArray) {
+		console.log(resultsArray[0]); // prints the results of dependedTask1
+		console.log(resultsArray[1]); // prints the results of dependedTask2
+	});
+```
+5) Time to call the tasks
+```
+$ ptr run-task test "testToRun=test1"
+Finished running task 'test' in 0.192 seconds
+
+$ ptr run-task deploy "testToRun=test1" "env=prod"
+Deployed to prod
+Finished running task 'deploy' in 0.194 seconds
+
+$ ptr run-task deploy "testToRun=test2" "env=prod"
+Test failed, not deploying to prod
+Finished running task 'deploy' in 0.193 seconds
+```
+
+woot woot
+
