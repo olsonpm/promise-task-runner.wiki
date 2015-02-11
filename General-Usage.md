@@ -69,7 +69,7 @@ Note: The below example can be cloned
 ```
 git clone https://github.com/olsonpm/promise-task-runner-ex3.git
 ```
-This example adds to the code created in [example 2](#Task-with-dependencies).
+This example adds to the code created in [example 2](#task-with-dependencies).
 
 1) Let's change the clean task to clean the directory that we tell it to, as opposed to the hard-coded 'dev' directory.
 ```
