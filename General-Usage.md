@@ -11,7 +11,7 @@ Note: The below example can be cloned
 ```
 git clone https://github.com/olsonpm/promise-task-runner-ex2.git
 ```
-This example assumes you've already [created a task](https://github.com/olsonpm/promise-task-runner/wiki/Getting-Started#so-lets-create-a-task).
+This example builds off the code in [example 1](https://github.com/olsonpm/promise-task-runner/wiki/Getting-Started#so-lets-create-a-task).
 
 In this example, we're going to create a task which cleans the dev directory, and have copyHtml depend on cleanDev
 
@@ -69,7 +69,7 @@ Note: The below example can be cloned
 ```
 git clone https://github.com/olsonpm/promise-task-runner-ex3.git
 ```
-This example adds to the code created in [created a task with dependencies](Task with dependencies).
+This example adds to the code created in [example 2](#Task-with-dependencies).
 
 1) Let's change the clean task to clean the directory that we tell it to, as opposed to the hard-coded 'dev' directory.
 ```
