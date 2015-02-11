@@ -37,8 +37,9 @@ Project/
 
 1. Create a folder 'tasks' in your root project directory
 2. In 'tasks', create html.js
-3. Copy the following code into html.js
+3. Install . Copy the following code into html.js
 ```
 var ptr = require('promise-task-runner')
     , PromiseTask = ptr.PromiseTask
-    , PromiseTaskContainer = ptr.PromiseTaskContainer
+    , PromiseTaskContainer = ptr.PromiseTaskContainer;
+
