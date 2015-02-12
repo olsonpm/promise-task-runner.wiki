@@ -15,7 +15,7 @@ git clone https://github.com/olsonpm/promise-task-runner-ex2.git
 ```
 This example builds off the code in [example 1](https://github.com/olsonpm/promise-task-runner/wiki/Getting-Started#so-lets-create-a-task).
 
-In this example, we're going to create a task which cleans the dev directory, and have copyHtml depend on cleanDev
+Summary: In this example, we're going to create a task which cleans the dev directory, and have task 'copyHtml' depend on it.
 
 1) To make our lives easier, let's import a few more packages
 ```
