@@ -15,9 +15,9 @@ git clone https://github.com/olsonpm/promise-task-runner-ex2.git
 ```
 This example builds off the code in [example 1](https://github.com/olsonpm/promise-task-runner/wiki/Getting-Started#so-lets-create-a-task).
 
-Summary: In this example, we're going to create a task which cleans the dev directory, and have task 'copyHtml' depend on it.
+**Summary:** In this example, we're going to create a task which cleans the dev directory, and have task 'copyHtml' depend on it.
 
-1) To make our lives easier, let's import a few more packages
+**1)** To make our lives easier, let's import a few more packages
 ```
 ...
     , gulp = require('gulp')
@@ -25,7 +25,7 @@ Summary: In this example, we're going to create a task which cleans the dev dire
     , bFs = require('fs-bluebird')
     , bRimraf = bPromise.promisify(require('rimraf'));
 ```
-2) Now before our copyHtml task, create a task named 'clean'.  Unfortunately I'm not aware of a package that recursively removes the contents of a directory, so below I just remove the directory and add it back afterward.
+**2)** Now before our copyHtml task, create a task named 'clean'.  Unfortunately I'm not aware of a package that recursively removes the contents of a directory, so below I just remove the directory and add it back afterward.
 ```
 var clean = new PromiseTask()
     .id('clean')
@@ -37,7 +37,7 @@ var clean = new PromiseTask()
             });
     });
 ```
-3) Let's modify the copyHtml task to make it dependent on clean
+**3)** Let's modify the copyHtml task to make it dependent on clean
 ```
 var copyHtml = new PromiseTask()
     .id('copyHtml')
@@ -49,11 +49,11 @@ var copyHtml = new PromiseTask()
 ```
 Note: You could have set the dependency at any point before the tasks are added to the container and exported.  There's no importance with the ordering I use above.
 
-4) Now let's add the task to the container
+**4)** Now let's add the task to the container
 ```
 ptc.addTasks(clean, copyHtml);
 ```
-5) We are now all set to run the task!
+**5)** We are now all set to run the task!
 ```
 $ ptr run-task clean
 dev cleaned
@@ -73,7 +73,7 @@ git clone https://github.com/olsonpm/promise-task-runner-ex3.git
 ```
 This example adds to the code created in [example 2](#task-with-dependencies).
 
-1) Let's change the clean task to clean the directory that we tell it to, as opposed to the hard-coded 'dev' directory.
+**1)** Let's change the clean task to clean the directory that we tell it to, as opposed to the hard-coded 'dev' directory.
 ```
 var clean = new PromiseTask()
     .id('clean')
@@ -88,7 +88,7 @@ var clean = new PromiseTask()
 ```
 Notice we grab the command line argument via this.globalArgs().  'this' points to the PromiseTask object and globalArgs is a public property set via the command line.  How that happens will be discussed shortly.
 
-2) Now change the copyHtml task as well
+**2)** Now change the copyHtml task as well
 ```
 var copyHtml = new PromiseTask()
     .id('copyHtml')
@@ -100,7 +100,7 @@ var copyHtml = new PromiseTask()
             .pipe(gulp.dest(env));
     });
 ```
-3) Let's call the task
+**3)** Let's call the task
 ```
 $ ptr run-task copyHtml "env=test"
 test cleaned
@@ -140,10 +140,10 @@ git clone https://github.com/olsonpm/promise-task-runner-ex4.git
 ```
 This example builds off the code in [example 3](#Task that reads a command-line argument).
 
-Summary: We're going to create a couple test functions, then create a task which calls a test and passes its result down to any depended task.
+**Summary:** We're going to create a couple test functions, then create a task which calls a test and passes its result down to any depended task.
 
-1) Go ahead and delete tasks 'clean' and 'copyHtml' as we won't need them.  
-2) To start, let's create a couple contrived tests and place them before your tasks
+**1)** Go ahead and delete tasks 'clean' and 'copyHtml' as we won't need them.  
+**2)** To start, let's create a couple contrived tests and place them before your tasks
 ```
 var myTests = {
     test1: t1
@@ -158,7 +158,7 @@ function t2() {
     return 'failed';
 }
 ```
-3) Create a task 'test'
+**3)** Create a task 'test'
 ```
 var test = new PromiseTask()
     .id('test')
@@ -173,7 +173,7 @@ var test = new PromiseTask()
 ```
 'test' checks for a command line argument "testToRun" and runs that test, passing the result down.
 
-4) And another task 'deploy' then make sure they're added to the PromiseTaskContainer
+**4)** And another task 'deploy' then make sure they're added to the PromiseTaskContainer
 ```
 var deploy = new PromiseTask()
     .id('deploy')
@@ -200,7 +200,7 @@ var task1 = new PromiseTask()
 		console.log(resultsArray[1]); // prints the results of dependedTask2
 	});
 ```
-5) Time to call the tasks
+**5)** Time to call the tasks
 ```
 $ ptr run-task test "testToRun=test1"
 Finished running task 'test' in 0.192 seconds
@@ -225,10 +225,10 @@ This example builds off the code in [example 2](#Task-with-dependencies).
 
 The only way ptr handles declared dependency logic is via bluebird's "Promise.all" function.  This means a task will only ever be called once all its dependencies are finished.  But what if you want tasks to execute synchronously or in another specific order?  After much thought, I decided the cleanest solution would be to handle complex dependency logic in a separate task.  This example explains how to go about that.
 
-Summary: In this example, we're going to build a preDeploy task which first depends on a directory being built, then it being tested.  The reason for this is we may want to build an environment without testing, and we may want to test an environment without building.  But we always want to build _then_ test before deploying.
+**Summary:** In this example, we're going to build a preDeploy task which first depends on a directory being built, then it being tested.  The reason for this is we may want to build an environment without testing, and we may want to test an environment without building.  But we always want to build _then_ test before deploying.
 
-1) Again, delete the existing 'clean' and 'copyHtml' tasks  
-2) Let's build two tasks, one to build the code for a specific environment, then one to test an environment's code.
+**1)** Again, delete the existing 'clean' and 'copyHtml' tasks  
+**2)** Let's build two tasks, one to build the code for a specific environment, then one to test an environment's code.
 ```
 var build = new PromiseTask()
     .id('build')
@@ -243,7 +243,7 @@ var test = new PromiseTask()
         console.log('tested ' + env);
     });
 ```
-3) Here's the new part.  The following just creates another task, but it's aliased as 'TaskDependency' for sake of clarifying intent.
+**3)** Here's the new part.  The following just creates another task, but it's aliased as 'TaskDependency' for sake of clarifying intent.
 ```
 var preDeploy = new TaskDependency()
     .id('preDeploy')
@@ -260,7 +260,7 @@ A few things are important to note here.
 
 Moving on!
 
-4) Create the 'deploy' task and add the three PromiseTasks to your container
+**4)** Create the 'deploy' task and add the three PromiseTasks to your container
 ```
 var deploy = new PromiseTask()
     .id('deploy')
@@ -290,7 +290,7 @@ var deploy = new PromiseTask()
 ```
 You will get the same result, but I believe this is harder to read than explicitly stating your task dependencies.  I understand this is the javascript world and everything will be abused, but think twice before you embed dependencies within your tasks because your future self might hate you for it!
 
-5) Run the tasks
+**5)** Run the tasks
 ```
 $ ptr run-task --quiet build "env=prod"
 built prod
