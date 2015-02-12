@@ -67,7 +67,7 @@ You will notice that running clean by itself results in an empty dev directory. 
 
 
 ## Task that reads a command-line argument
-The below example can be cloned
+This example can be cloned
 ```
 git clone https://github.com/olsonpm/promise-task-runner-ex3.git
 ```
@@ -136,7 +136,7 @@ $ ptr run-task -h
 So following &lt;taskName&gt; is a variadic argument globalTaskArgs.  Ptr parses each argument via String.split using '=' as a delimiter.  Currently there is no escape functionality for arguments that contain the equals symbol.  Please raise an issue if that's functionality you need, or even better send a PR.
 
 ## Task that reads a result from depended task
-The below example can be cloned
+This example can be cloned
 ```
 git clone https://github.com/olsonpm/promise-task-runner-ex4.git
 ```
@@ -216,7 +216,7 @@ Finished running task 'deploy' in 0.193 seconds
 woot woot
 
 ## Complex dependencies
-The below example can be cloned
+This example can be cloned
 ```
 git clone https://github.com/olsonpm/promise-task-runner-ex4.git
 ```
