@@ -18,7 +18,24 @@
       - [gatherContainers](#gatherContainers)
       - [checkForCircularDependencies](#checkForCircularDependencies)
  - [PromiseTaskManager](#PromiseTaskManager)
- - [CLI](#CLI)
+    - [Public properties](#public-properties-1)
+      - [taskContainer](#taskContainer)
+    - [Prototyped methods](#prototyped-methods-2)
+      - [gatherTasks](#gathertasks)
+      - [runTask](#runtask)
+  - [CLI](#cli)
+    - [Commands](#commands)
+      - [run-task](#run-task)
+      - [set-default-dir](#run-task)
+      - [run-task](#run-task)
+      - [run-task](#run-task)
+
+## Preface
+The api should follow a very specific format.  Every public facing property and method  should have a signature, an explanation of its purpose, non-obvious details if any, and an example.  If I missed any information you feel should be here, please let me know.
+
+This api uses function properties that act both as setters and getters.  By not passing any parameters, you will get the property (or by passing in 'undefined').  By passing in a value, you call it as a setter and 'this' will be returned.  Most all properties will start out as null, with the exception being a few properties that default to empty collections.
+
+The CLI section is only informational.  I've chosen to not open up the CLI api as you can do everything you need via the existing classes.  The CLI itself is a simple wrapper along with code to configure the task directory.
 
 ## PromiseTask (alias: TaskDependency)
 **Summary:** A PromiseTask is the building block of ptr.  A task should be generically thought of as "a unit of work", where its main usage tends to revolve around build processes.  It has a string id from which the CLI can call it by, a list of PromiseTask dependencies if any, a globalArgs object intended to store command line arguments, and a task function which may return either a value or a promise.
@@ -257,4 +274,79 @@ checkForCircularDependencies() -> this
 I hate when I make a stupid mistake concerning node circular require dependencies, as the error message is far from clear.  I created this method since the same pitfall can occur with tasks.
 
 **Details:**  
-Throws an error with the message [CIRCULAR_ERROR_MESSAGE](#circular_error_message).  Attached to this error object is an additional property 'originalMessage' with [toposort-class](https://github.com/gustavohenke/toposort)' original but less friendly detailed error message (includes cyclic nodes).  Returns 'this' if no circular dependencies exist.
+Throws an error with the message [CIRCULAR_ERROR_MESSAGE](#circular_error_message).  Attached to this error object is property 'originalMessage' with [toposort-class](https://github.com/gustavohenke/toposort)' original but less friendly detailed error message (includes cyclic nodes).  Returns 'this' if no circular dependencies exist.
+
+**Example:**
+```
+// assume PromiseTaskContainer ptc which holds both tasks 'a' and 'b'.
+//   Task a depends on task b, and vice versa
+ptc.checkForCircularDependencies(); // throws error
+
+// "Error: There exists a circular dependency in your tasks.  This is not allowed and must be fixed before running any tasks."
+// "Original error message: Cyclic dependency found.  'a' is dependent of itself."
+// "Dependency Chain: a -> b => a"
+```
+
+##PromiseTaskManager
+**Summary:**  
+PromiseTaskManager encapsulates the simple management of gathering all the tasks in a given directory, as well as passing through the globalArgs to all tasks prior to running a task.  I felt these methods were separate from the responsibilities of the container.
+
+###Public properties
+
+####taskContainer
+```
+taskContainer() -> PromiseTaskContainer
+taskContainer(PromiseTaskContainer) -> this
+```
+**What it's for:**  
+You can think of PromiseTaskManager as a simple wrapper around PromiseTaskContainer, as there's not much to it.  Typically tasks are added to this collection via [gatherTasks](#gathertasks), however I'm leaving it open in case people want to add to this collection programmatically.
+
+**Getter:** Returns the PromiseTaskContainer
+**Setter:** Sets the PromiseTaskContainer
+
+**Example:**
+```
+var ptm = new PromiseTaskManager()
+    .taskContainer(new PromiseTaskContainer());
+```
+
+###Prototyped methods
+
+####gatherTasks
+```
+gatherTasks(string) -> this
+```
+**What it's for:**  
+This method takes in a directory path where it can gather all the tasks in the directory. This is a convenience method as ptr is intended to be used with a directory of tasks.  In ptr, the command line library passes its configured directory to this method, making all the tasks available for calling.
+
+**Details:**  
+This method works by calling require on each of the javascript files in the passed directory.  An error will be thrown if the exported type isn't PromiseTaskContainer.  All the containers are then gathered into PromiseTaskManager's container, where task id uniqueness will be enforced etc.
+
+**Example:**
+```
+var ptm = new PromiseTaskManager()
+    .gatherTasks('./tasks');
+```
+
+####runTask
+```
+runTask(string, opt object|null) -> Promise
+```
+**What it's for:**  
+This method takes in a string id and optional globalArgs object, applies the globalArgs to all tasks and finally runs the task.  You can think of it as another convenience method catering typical ptr use.
+
+**Example:**  
+```
+// assume ptm is a PromiseTaskManager with task 'build'
+var taskResult = ptm.runTask('build', { env: 'prod' });
+```
+
+##CLI
+**Summary:**  
+Most of the cli info should just be referenced via
+```
+$ ptr --help
+```
+However configuring the task directory deserves its own spot on this wiki as it's not obvious.
+
+###
