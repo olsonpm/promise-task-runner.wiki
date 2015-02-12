@@ -6,6 +6,7 @@ The intent of this page is to cover usage scenarios that ptr was built to handle
 2. [Task with dependencies](#Task-with-dependencies)
 3. [Task that reads a command-line argument](#Task that reads a command-line argument)
 4. [Task that reads a result from depended task](#Task that reads a result from depended task)
+5. [Complex dependencies](#Complex dependencies)
 
 ## Task with dependencies
 The below example can be cloned
@@ -137,11 +138,11 @@ The below example can be cloned
 ```
 git clone https://github.com/olsonpm/promise-task-runner-ex4.git
 ```
-This example builds off the code in [example 2](#Task-with-dependencies).
+This example builds off the code in [example 3](#Task that reads a command-line argument).
 
 Summary: We're going to create a couple test functions, then create a task which calls a test and passes its result down to any depended task.
 
-1) We're not going to use the tasks from example 2, so go ahead and delete them now.  
+1) Go ahead and delete tasks 'clean' and 'copyHtml' as we won't need them.  
 2) To start, let's create a couple contrived tests and place them before your tasks
 ```
 var myTests = {
@@ -172,7 +173,7 @@ var test = new PromiseTask()
 ```
 'test' checks for a command line argument "testToRun" and runs that test, passing the result down.
 
-4) And another task 'deploy'
+4) And another task 'deploy' then make sure they're added to the PromiseTaskContainer
 ```
 var deploy = new PromiseTask()
     .id('deploy')
@@ -185,6 +186,8 @@ var deploy = new PromiseTask()
             console.log('Deployed to ' + env);
         }
     });
+
+ptc.addTasks(test, deploy);
 ```
 'deploy' checks for a command line argument 'env'.  If it's equal to prod and the test failed, then we shouldn't deploy to the prod environment.  
 You'll see we access the results via a resultsArray which contain results positionally respective to the dependencies declaration.  The following explains by example:
@@ -213,3 +216,90 @@ Finished running task 'deploy' in 0.193 seconds
 
 woot woot
 
+## Complex dependencies
+The below example can be cloned
+```
+git clone https://github.com/olsonpm/promise-task-runner-ex4.git
+```
+This example builds off the code in [example 2](#Task-with-dependencies).
+
+The only way ptr handles declared dependency logic is via bluebird's "Promise.all" function.  This means a task will only ever be called once all its dependencies are finished.  But what if you want tasks to execute synchronously or in another specific order?  After much thought, I decided the cleanest solution would be to handle complex dependency logic in a separate task.  This example explains how to go about that.
+
+Summary: In this example, we're going to build a preDeploy task which first depends on a directory being built, then it being tested.  The reason for this is we may want to build an environment without testing, and we may want to test an environment without building.  But we always want to build _then_ test before deploying.
+
+1) Again, delete the existing 'clean' and 'copyHtml' tasks  
+2) Let's build two tasks, one to build the code for a specific environment, then one to test an environment's code.
+```
+var build = new PromiseTask()
+    .id('build')
+    .task(function() {
+        var env = this.globalArgs().env;
+        console.log('built ' + env);
+    });
+var test = new PromiseTask()
+    .id('test')
+    .task(function() {
+        var env = this.globalArgs().env;
+        console.log('tested ' + env);
+    });
+```
+3) Here's the new part.  The following just creates another task, but it's aliased as 'TaskDependency' for sake of clarifying intent.
+```
+var preDeploy = new TaskDependency()
+    .id('preDeploy')
+    .task(function() {
+        return build.run()
+            .then(function() {
+                return test.run()
+            });
+    });
+```
+A few things are important to note here.
+ - Essentially you are declaring a dependency within a task by doing this.  Ptr comes with a feature that detects circular dependencies before running any tasks.  It is only capable of checking declared dependencies though, not those built within task functions - so be aware that you now have the power to shoot your own foot.
+ - It was difficult for me to think of an example that was simple enough to introduce the feature yet didn't result in a reader scratching their head saying, "but why?".  I know this is a new feature introduced in Gulp 4 because there are legitimate uses, but those tend to be more complex edge cases and thus you may never need it.
+
+Moving on!
+
+4) Create the 'deploy' task and add the three PromiseTasks to your container
+```
+var deploy = new PromiseTask()
+    .id('deploy')
+    .dependencies(preDeploy)
+    .task(function() {
+        var env = this.globalArgs().env;
+        console.log('deployed ' + env);
+    });
+
+ptc.addTasks(build, test, deploy);
+```
+Another important note
+ - There's nothing to stop you from foregoing the 'preDeploy' task and writing 'deploy' like the following:
+```
+var deploy = new PromiseTask()
+    .id('deploy')
+    .task(function() {
+        return build.run()
+            .then(function() {
+                return test.run()
+            })
+            .then(function() {					
+                var env = this.globalArgs().env;
+                console.log('deployed ' + env);
+            });
+    });
+```
+You will get the same result, but I believe this is harder to read than explicitly stating your task dependencies.  I understand this is the javascript world and everything will be abused, but think twice before you embed dependencies within your tasks because your future self might hate you for it!
+
+5) Run the tasks
+```
+$ ptr run-task --quiet build "env=prod"
+built prod
+
+$ ptr run-task --quiet test "env=prod"
+tested prod
+
+$ ptr run-task --quiet deploy "env=prod"
+built prod
+tested prod
+deployed prod
+```
