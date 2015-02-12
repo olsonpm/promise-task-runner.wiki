@@ -222,7 +222,7 @@ git clone https://github.com/olsonpm/promise-task-runner-ex4.git
 ```
 This example builds off the code in [example 2](#Task-with-dependencies).
 
-The only way ptr handles declared dependency logic is via bluebird's "Promise.all" function.  This means a task will only ever be called once all its dependencies are finished.  But what if you want tasks to execute synchronously or in another specific order?  After much thought, I decided the cleanest solution would be to handle complex dependency logic in a separate task.  This example explains how to go about that.
+**Preface:** The only way ptr handles declared dependency logic is via bluebird's "Promise.all" function.  This means a task will only ever be called once all its dependencies are finished.  But what if you want tasks to execute synchronously or in another specific order?  After much thought, I decided the cleanest solution would be to handle complex dependency logic in a separate task.  This example explains how to go about that.
 
 **Summary:** In this example, we're going to build a preDeploy task which first depends on a directory being built, then it being tested.  The reason for this is we may want to build an environment without testing, and we may want to test an environment without building.  But we always want to build _then_ test before deploying.
 
