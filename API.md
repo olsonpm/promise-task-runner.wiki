@@ -24,7 +24,7 @@
 **Summary:** A PromiseTask is the building block of ptr.  A task should be generically thought of as "a unit of work", where its main usage tends to revolve around build processes.  It has a string id from which the CLI can call it by, a list of PromiseTask dependencies if any, a globalArgs object intended to store command line arguments, and a task function which may return either a value or a promise.
 
 ###Public properties
-####id
+#### - id
 ```
 id() -> string
 id(string) -> this
@@ -48,7 +48,7 @@ var task1 = new PromiseTask()
     .id('task1');
 ```
 
-####dependencies
+#### - dependencies
 ```
 dependencies() -> Lazy.ArrayLikeSequence<PromiseTask>
 dependencies(list of PromiseTask) -> this
@@ -79,7 +79,7 @@ var task2 = new PromiseTask()
     .dependencies(task1); // or [task1]
 ```
 
-####task
+#### - task
 ```
 task() -> function
 task(function) -> this
@@ -114,7 +114,7 @@ var task2 = new PromiseTask()
 // task2 ran, and task1 says: woocha
 ```
 
-####globalArgs
+#### - globalArgs
 ```
 globalArgs() -> object
 globalArgs(object) -> this
@@ -138,7 +138,7 @@ var task1 = new PromiseTask()
     });
 ```
 ###Prototyped methods
-####run
+#### - run
 ```
 run() -> Promise
 ```
@@ -169,11 +169,11 @@ TaskDependency exists to clarify intent of a task.  A PromiseTask represents a u
 A PromiseTaskContainer is just a wrapper for a collection of PromiseTasks.  It is used by the PromiseTaskManager to collect all the available tasks within a directory.  It is also used by each task file to export its list of tasks in an organized, succinct manner.  Typically you will only use this class to export your tasks for the command line to use, however the API is open in case you want to access it programmatically.
 
 ###Public constants
-####CIRCULAR_ERROR_MESSAGE
+#### - CIRCULAR_ERROR_MESSAGE
 **Description:** This is just a string which is used as the message when throwing an error for task circular dependencies.  It exists in case you want to handle circular dependency errors in a specific manner (as I did in ptr's CLI library).  This is a simpler alternative to creating publicly available inherited Error types.  Please see [checkForCircularDependencies](#checkForCircularDependencies) for more details.
 
 ###Prototyped methods
-####addTask
+#### - addTask
 ```
 addTask(PromiseTask) -> this
 ```
@@ -189,7 +189,7 @@ var ptc = new PromiseTaskContainer();
 ptc.addTask(build);
 ```
 
-####addTasks
+#### - addTasks
 ```
 addTask(list of PromiseTask) -> this
 ```
@@ -212,7 +212,7 @@ ptc.addTasks(clean, build);
 // or addTasks(Lazy([clean, build]))
 ```
 
-####getTask
+#### - getTask
 ```
 getTask(string, opt bool|false) -> PromiseTask
 ```
@@ -228,7 +228,7 @@ Takes a string and optionally a boolean indicating whether an error should be th
 var buildTask = ptc.getTask('build', true);
 ```
 
-####gatherContainers
+#### - gatherContainers
 ```
 gatherContainers(list of PromiseTaskContainer) -> this
 ```
@@ -249,12 +249,12 @@ Anything else will cause an error to be thrown.  An error will also be thrown if
 var allPromiseTasks = (new PromiseTaskContainer()).gatherContainers(dirPtc);
 ```
 
-####checkForCircularDependencies
+#### - checkForCircularDependencies
 ```
 checkForCircularDependencies() -> this
 ```
 **What it's for:**  
-I hate when I make a stupid mistake concerning node circular require dependencies, as the error message is far from clear - so I created this method since the same pitfall can occur with tasks.
+I hate when I make a stupid mistake concerning node circular require dependencies, as the error message is far from clear.  I created this method since the same pitfall can occur with tasks.
 
 **Details:**  
-Throws an error with the message [CIRCULAR_ERROR_MESSAGE](#circular_error_message).  Attached to this error object is an additional property 'originalMessage' with toposort-class' original but less friendly detailed error message (includes cyclic nodes).  Returns 'this' if no circular dependencies exist.
+Throws an error with the message [CIRCULAR_ERROR_MESSAGE](#circular_error_message).  Attached to this error object is an additional property 'originalMessage' with [toposort-class](https://github.com/gustavohenke/toposort)' original but less friendly detailed error message (includes cyclic nodes).  Returns 'this' if no circular dependencies exist.
