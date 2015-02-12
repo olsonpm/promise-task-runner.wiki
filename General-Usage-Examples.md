@@ -187,7 +187,8 @@ var deploy = new PromiseTask()
 
 ptc.addTasks(test, deploy);
 ```
-'deploy' checks for a command line argument 'env'.  If it's equal to prod and the test failed, then we shouldn't deploy to the prod environment.  
+'deploy' checks for a command line argument 'env'.  If it's equal to prod and the test failed, then we shouldn't deploy to the prod environment.
+
 You'll see we access the results via a resultsArray which contain results positionally respective to the dependencies declaration.  The following explains by example:
 ```
 var task1 = new PromiseTask()
