@@ -165,12 +165,8 @@ function t2() {
 var test = new PromiseTask()
     .id('test')
     .task(function() {
-        var self = this;
-        return bRimraf('dev')
-            .then(function() {
-                var testToRun = self.globalArgs().testToRun;
-                return myTests[testToRun]();
-            });
+        var testToRun = this.globalArgs().testToRun;
+        return myTests[testToRun]();
     });
 ```
 'test' checks for a command line argument "testToRun" and runs that test, passing the result down.
