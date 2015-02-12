@@ -1,5 +1,5 @@
 # API
- - [PromiseTask](#PromiseTask)(alias: TaskDependency)
+ - [PromiseTask](#PromiseTask) (alias: TaskDependency)
     - [Public properties](#Public properties)
       - [id](#id)
       - [dependencies](#dependencies)
@@ -7,8 +7,14 @@
       - [globalArgs](#globalArgs)
     - [Prototyped methods](#prototyped-methods)
       - [run](#run)
+ - [TaskDependency](#taskdependency)
  - [PromiseTaskContainer](#PromiseTaskContainer)
-    - [Prototyped methods](#prototyped-methods<2>)
+    - [Prototyped methods](#prototyped-methods-1)
+      - [addTask](#addTask)
+      - [addTasks](#addTasks)
+      - [getTask](#getTask)
+      - [gatherContainers](#gatherContainers)
+      - [checkForCircularDependencies](#checkForCircularDependencies)
  - [PromiseTaskManager](#PromiseTaskManager)
  - [CLI](#CLI)
 
@@ -17,35 +23,51 @@
 
 ###Public properties
 ####id
-What it's for:  
+```
+id() -> string
+id(string) -> this
+```
+**What it's for:**  
 An id is necessary in order to match a PromiseTask with a commandline string.  This is also why it must be unique.
 
-Syntax definition:  
+**Getter:** Returns a string  
+**Setter:** Takes a string
+
+**Details:**  
 Takes a string which must be unique within the scope of a task directory.  For sake of simplicity, a string must match the following regex for it to be considered a valid task id:
 ```
 /^[a-z_][a-z0-9_]*$/i
 ```
 If it doesn't match then an error is thrown
 
-Example:  
+**Example:**  
 ```
 var task1 = new PromiseTask()
     .id('task1');
 ```
 
 ####dependencies
-What it's for:  
-Dependencies allows a task to declare which tasks must finish prior to it running.  An added benefit of declaring dependencies is that ptr will check to make sure you don't have circular dependencies amongst your tasks.
+```
+dependencies() -> Lazy.ArrayLikeSequence<PromiseTask>
+dependencies(list of PromiseTask) -> this
+```
+**What it's for:**  
+Dependencies allows a task to declare which tasks must finish prior to it running.  An added benefit of declaring dependencies is that ptr will check to make sure you don't have circular dependencies among your tasks.
 
-Syntax:  
+**Getter Info:**  
+Returns a Lazy.ArrayLikeSequence of PromiseTasks.  Typically the getter is for internal use.  
+
+**Setter Info:**  
 Takes one of the following  
-1) A comma separated list of PromiseTasks
-2) An array of PromiseTasks
-3) A Lazy ArrayLikeSequence of PromiseTasks (internally I use Lazy.js)
+1) A comma separated list of PromiseTasks  
+2) An array of PromiseTasks  
+3) A Lazy.ArrayLikeSequence of PromiseTasks (internally I use Lazy.js)
 
 If anything else is given, an error is thrown.
 
-Example:  
+**Details:**  Dependencies are handled internally by calling bluebird's [Promise.all](https://github.com/petkaantonov/bluebird/blob/master/API.md#all---promise) function before the current task is ran.  For those unfamiliar, Promise.all runs the dependencies asynchronously.  If you need more complex logic (e.g. synchronous dependencies), please visit [this wiki section](https://github.com/olsonpm/promise-task-runner/wiki/General-Usage-Examples#complex-dependencies) which shows how to go about that.
+
+**Example:**  
 ```
 var task1 = new PromiseTask()
     .id('task1');
@@ -56,15 +78,20 @@ var task2 = new PromiseTask()
 ```
 
 ####task
-What it's for:  
+```
+task() -> function
+task(function) -> this
+```
+**What it's for:**  
 Pretty self explanatory, it's the work to be done.
 
-Syntax:  
-The task property should be passed a function which takes a resultsArray as its first and only argument, and either returns nothing, a value, or a promise of a value.  If returning a promise, then PromiseTasks which depend on it will only run once that promise is resolved.  Returned values get passed down into dependent tasks via the resultsArray
+**Getter:** Returns the passed in task function  
+**Setter:** Takes in a function with optionally one parameter.  That parameter is referred to in examples as the resultsArray and contains the positionally respective results corresponding to the task's dependencies.  The task function should either return nothing, a value, or a promise of a value.  If you pass anything other than a function into the task parameter, an error will be thrown.
 
-If you pass anything other than a function into the task parameter, an error will be thrown.
+**Details:**  
+As one would expect, if the task function returns a promise then any PromiseTasks depending on it will only run once that promise is resolved.  Returned values get passed down into dependent tasks via the resultsArray.
 
-Examples:  
+**Examples:**  
 ```
 var task1 = new PromiseTask()
     .id('task1')
@@ -76,7 +103,6 @@ var task2 = new PromiseTask()
     .id('task2')
     .dependencies(task1)
     .task(function(resultsArray) {
-        // the resultsArray holds task results positionally respective of the dependencies order
         var msg = resultsArray[0];
         console.log("task2 ran, and task1 says: " + msg); 
     });
@@ -87,16 +113,20 @@ var task2 = new PromiseTask()
 ```
 
 ####globalArgs
-What it's for:  
+```
+globalArgs() -> object
+globalArgs(object) -> this
+```
+**What it's for:**  
 globalArgs is a generic name for an object intended to hold command line arguments made available to all tasks.  The reason I didn't call it 'commandLineArgs' is that the API is open for use programmatically, and not restricted to command line use.
 
-Syntax:  
-This property is intended as a getter.  See example below.
+**Getter Info:** Returns an object literal representative of any command line arguments passed in.  
+**Setter Info:** Although this will tend to be for internal use, the setter takes in an object created via {} or Object and will throw an error otherwise.
 
-Note:  
-Although nothing's stopping you from setting globalArgs yourself, realize this is just a local property that happens to be set by the PromiseTaskManager upon running a task.  The ProjectTaskManager is handed command line arguments, which it then assigns to every task within its TaskContainer.  The point is you should not expect globalArgs to be an object for tasks to talk among each other.  I couldn't think of a clean way to implement that behavior, but am not ruling out coding it in the future.
+**Details:**  
+Although nothing's stopping you from setting globalArgs yourself, realize this is just a local property that happens to be set by the PromiseTaskManager upon running a task.  The ProjectTaskManager is handed command line arguments, which it then assigns to every task within its TaskContainer.  The point is you should not expect globalArgs to be an object for tasks to talk among each other.  I couldn't think of a clean way to implement that behavior, but am not ruling out coding it in the future as I understand it may be misleading.
 
-Example:
+**Example:**
 ```
 var task1 = new PromiseTask()
     .id('task1')
@@ -107,13 +137,16 @@ var task1 = new PromiseTask()
 ```
 ###Prototyped methods
 ####run
-What it's for:  
-This runs the PromiseTask, along with the chain of dependencies.
+```
+run() -> Promise
+```
+**What it's for:**  
+This runs the PromiseTask, and naturally its chain of dependencies.
 
-Syntax:  
-The only special thing to note is that by calling this function manually, the task's globalArgs won't be magically set.
+**Details:**  
+Returns a promise of the returned task value.  The only thing to keep in mind is that by calling this function manually, globalArgs won't be magically set.
 
-Example:  
+**Example:**  
 ```
 var task1 = new PromiseTask()
     .id('task1')
@@ -125,5 +158,75 @@ task1.run();
 // prints 'task1 ran'
 ```
 
+## TaskDependency (alias: PromiseTask)
+**Summary:**  
+TaskDependency exists to clarify intent of a task.  A PromiseTask represents a unit of work, but a TaskDependency represents a complex dependency for other tasks to declare.  Functionally speaking they are exactly the same (hence alias).  For a sensible example and further explanation, see [this wiki section](https://github.com/olsonpm/promise-task-runner/wiki/General-Usage-Examples#complex-dependencies).
+
 ## PromiseTaskContainer
-###Prototyped methods<2>
+**Summary:**  
+A PromiseTaskContainer is just a wrapper for a collection of PromiseTasks.  It is used by the PromiseTaskManager to collect all the available tasks within a directory.  It is also used by each task file to export its list of tasks in an organized, succinct manner.  Typically you will only use this class to export your tasks for the command line to use, however the API is open in case you want to access it programmatically.
+
+###Prototyped methods
+####addTask
+```
+addTask(PromiseTask) -> this
+```
+**What it's for:**  
+Adds a task to this object's internal task list.
+
+**Details:**
+This method only expects a single argument, which must be of type PromiseTask and also have a unique ID.  If either of those requirements aren't met, an error is thrown.
+
+**Example:**
+```
+var ptc = new PromiseTaskContainer();
+ptc.addTask(build);
+```
+
+####addTasks()
+```
+addTask(list of PromiseTask) -> this
+```
+**What it's for:**  
+Adds the tasks to this object's internal task list.
+
+**Details:**
+addTasks takes one of the following 
+1) A comma separated list of PromiseTasks  
+2) An array of PromiseTasks  
+3) A Lazy.ArrayLikeSequence of PromiseTasks (internally I use Lazy.js)
+
+If anything else is given, an error is thrown.  An error will also be thrown if any of the id's in the list of tasks are not unique.
+
+**Example:**
+```
+var ptc = new PromiseTaskContainer();
+ptc.addTasks(clean, build);
+// or addTasks([clean, build]) 
+// or addTasks(Lazy([clean, build]))
+```
+
+####getTask()
+```
+getTask(string, opt bool|false) -> PromiseTask
+```
+**What it's for:**  
+Returns the task by string id.
+
+**Details:**  
+Takes a string and optionally a boolean indicating whether an error should be thrown if no id match is found.  The boolean defaults to false.
+
+**Example:**
+```
+// assume ptc with task 'build'
+var buildTask = ptc.getTask('build', true);
+```
+
+####gatherContainers
+```
+gatherContainers(list of PromiseTaskContainer) -> this
+```
+**What it's for:**  
+
+
+####checkForCircularDependencies()
