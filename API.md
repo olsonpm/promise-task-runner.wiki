@@ -5,10 +5,10 @@
       - [dependencies](#dependencies)
       - [task](#task)
       - [globalArgs](#globalArgs)
-    - [Prototyped methods](#Prototyped methods)
+    - [Prototyped methods](#prototyped-methods)
       - [run](#run)
  - [PromiseTaskContainer](#PromiseTaskContainer)
-    - [Prototyped methods](#Prototyped methods<2>)
+    - [Prototyped methods](#prototyped-methods<2>)
  - [PromiseTaskManager](#PromiseTaskManager)
  - [CLI](#CLI)
 
