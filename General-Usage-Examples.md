@@ -73,6 +73,8 @@ git clone https://github.com/olsonpm/promise-task-runner-ex3.git
 ```
 This example adds to the code created in [example 2](#task-with-dependencies).
 
+**Summary:** We're going to modify cleanDev to clean whatever directory we tell it to.  We're also going to modify copyHtml to copy the html into that same directory.
+
 **1)** Let's change the clean task to clean the directory that we tell it to, as opposed to the hard-coded 'dev' directory.
 ```
 var clean = new PromiseTask()
