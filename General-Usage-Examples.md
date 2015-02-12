@@ -2,7 +2,7 @@
 The intent of this page is to cover usage scenarios that ptr was built to handle.  This page will contain small, isolated, contrived examples in order to explain specific functionality.  The examples are ordered in ascending complexity, introducing one feature at a time.
 
 ##Example List
-1. [Creating a task](https://github.com/olsonpm/promise-task-runner/wiki/Getting-Started#so-lets-create-a-task)
+1. [Creating a task](https://github.com/olsonpm/promise-task-runner/wiki/Getting-Started#so-lets-create-a-task) (on the Getting Started page)
 2. [Task with dependencies](#Task-with-dependencies)
 3. [Task that reads a command-line argument](#Task that reads a command-line argument)
 4. [Task that reads a result from depended task](#Task that reads a result from depended task)
