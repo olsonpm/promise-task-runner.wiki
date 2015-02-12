@@ -125,7 +125,7 @@ $ ptr run-task -h
 
   Usage: run-task [options] <taskName> [globalTaskArgs...]
 
-  runs a task defined in ./task-manager
+  runs a task defined in ./tasks
 
   Options:
 
