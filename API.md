@@ -9,6 +9,8 @@
       - [run](#run)
  - [TaskDependency](#taskdependency)
  - [PromiseTaskContainer](#PromiseTaskContainer)
+    - [Public constants](#public-constants)
+      - [CIRCULAR_ERROR_MESSAGE](#CIRCULAR_ERROR_MESSAGE)
     - [Prototyped methods](#prototyped-methods-1)
       - [addTask](#addTask)
       - [addTasks](#addTasks)
@@ -166,6 +168,10 @@ TaskDependency exists to clarify intent of a task.  A PromiseTask represents a u
 **Summary:**  
 A PromiseTaskContainer is just a wrapper for a collection of PromiseTasks.  It is used by the PromiseTaskManager to collect all the available tasks within a directory.  It is also used by each task file to export its list of tasks in an organized, succinct manner.  Typically you will only use this class to export your tasks for the command line to use, however the API is open in case you want to access it programmatically.
 
+###Public constants
+####CIRCULAR_ERROR_MESSAGE
+**Description:** This is just a string which is used as the message when throwing an error for task circular dependencies.  It exists in case you want to handle circular dependency errors in a specific manner (as I did in ptr's CLI library).  This is a simpler alternative to creating publicly available inherited Error types.  Please see [checkForCircularDependencies](#checkForCircularDependencies) for more details.
+
 ###Prototyped methods
 ####addTask
 ```
@@ -183,7 +189,7 @@ var ptc = new PromiseTaskContainer();
 ptc.addTask(build);
 ```
 
-####addTasks()
+####addTasks
 ```
 addTask(list of PromiseTask) -> this
 ```
@@ -206,7 +212,7 @@ ptc.addTasks(clean, build);
 // or addTasks(Lazy([clean, build]))
 ```
 
-####getTask()
+####getTask
 ```
 getTask(string, opt bool|false) -> PromiseTask
 ```
@@ -227,6 +233,28 @@ var buildTask = ptc.getTask('build', true);
 gatherContainers(list of PromiseTaskContainer) -> this
 ```
 **What it's for:**  
+Takes all the tasks found from each container and adds them to its internal list of tasks.  This is done in order to keep the tasks all in one place for ease of access and verifying uniqueness among all tasks.  This method is used by PromiseTaskManager, which gathers all the containers exported from a directory into its own container.
 
+**Details:**  
+Just like with dependencies and addTasks, this method takes one of the following  
+1) A comma separated list of PromiseTaskContainer  
+2) An array of PromiseTaskContainer  
+3) A Lazy.ArrayLikeSequence of PromiseTaskContainers
 
-####checkForCircularDependencies()
+Anything else will cause an error to be thrown.  An error will also be thrown if any of the containers have tasks with the same id.
+
+**Example:**
+```
+// assume dirPtc which represents a all the PromiseTaskContainers exported within a directory
+var allPromiseTasks = (new PromiseTaskContainer()).gatherContainers(dirPtc);
+```
+
+####checkForCircularDependencies
+```
+checkForCircularDependencies() -> this
+```
+**What it's for:**  
+I hate when I make a stupid mistake concerning node circular require dependencies, as the error message is far from clear - so I created this method since the same pitfall can occur with tasks.
+
+**Details:**  
+Throws an error with the message [CIRCULAR_ERROR_MESSAGE](#circular_error_message).  Attached to this error object is an additional property 'originalMessage' with toposort-class' original but less friendly detailed error message (includes cyclic nodes).  Returns 'this' if no circular dependencies exist.
