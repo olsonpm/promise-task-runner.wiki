@@ -227,7 +227,7 @@ This example builds off the code in [example 2](#Task-with-dependencies).
 **Summary:** In this example, we're going to build a preDeploy task which first depends on a directory being built, then it being tested.  The reason for this is we may want to build an environment without testing, and we may want to test an environment without building.  But we always want to build _then_ test before deploying.
 
 **1)** Again, delete the existing 'clean' and 'copyHtml' tasks  
-**2)** Let's build two tasks, one to build the code for a specific environment, then one to test an environment's code.
+**2)** Now build two tasks, one to build the code for a specific environment, then one to test an environment's code.
 ```
 var build = new PromiseTask()
     .id('build')
