@@ -450,7 +450,7 @@ Default task directory: ./build-tasks
 get-active-dir
 ```
 **What it's for:**  
-Due to a configurable taskDir, along with some configurations taking priority over others, it is necessary to know exactly what ptr is will actively search when running "ptr run-task aTask".  This command will display the value and the location from where it's configured.
+Due to a configurable taskDir, along with some configurations taking priority over others, it is necessary to know exactly what ptr will search when running "ptr run-task aTask".  This command will display the value and the location from where it's configured.
 
 **Details:**  
 In effort to keep information in one spot, please see [run-task](#run-task) for configuration details.
