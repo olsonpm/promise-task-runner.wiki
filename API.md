@@ -26,9 +26,9 @@
   - [CLI](#cli)
     - [Commands](#commands)
       - [run-task](#run-task)
-      - [set-default-dir](#run-task)
-      - [run-task](#run-task)
-      - [run-task](#run-task)
+      - [set-default-dir](#set-default-dir)
+      - [get-default-dir](#get-default-dir)
+      - [get-active-dir](#get-active-dir)
 
 ## Preface
 The api should follow a very specific format.  Every public facing property and method  should have a signature, an explanation of its purpose, non-obvious details if any, and an example.  If I missed any information you feel should be here, please let me know.
@@ -343,10 +343,66 @@ var taskResult = ptm.runTask('build', { env: 'prod' });
 
 ##CLI
 **Summary:**  
-Most of the cli info should just be referenced via
+Most of the cli info can be easily referenced via
 ```
 $ ptr --help
 ```
-However configuring the task directory deserves its own spot on this wiki as it's not obvious.
+However for continuity's sake, I feel it's also helpful to explain the cli here.
 
-###
+###Commands
+
+####run-task
+```
+run-task [options] <taskName> [globalTaskArgs...]
+
+options
+-d, --task-dir [taskDir]
+-q, --quiet
+```
+**What it's for:**
+This is probably the only command you'll use.  It runs any task found in taskDir.  Only tasks which have been added to a PromiseTaskContainer and exported may be called via the command line.  To see how that's done, see the example below.
+
+**Non-option arguments:**  
+taskName
+ - The id of the task to run
+globalTaskArgs
+ - Variadic, space-delimited argument in the format name=val.  See example below.
+
+**Options:**  
+task-dir
+ - Manually overrides any configured taskDir value.
+quiet
+ - Won't display a success message
+
+**Details:**  
+Most the above should be self-explanatory, so I'll explain the taskDir configuration logic as it's not obvious.  There are 3 locations where taskDir can be configured - in ascending priority: cli (Default), environment variable, package.json.  The cli allows you to modify its default, and expects you to modify either the package.json or environment variable if you choose to do so.  The environment variable should be named 'PROMISETASKRUNNER_taskDir'.  The package.json object should look like the following:
+```
+"PromiseTaskRunner": {
+    "taskDir": "<your directory path here>"
+},
+```
+
+This should give you all the flexibility you need to manage multiple projects with different folder structures.
+
+**Examples:**
+```
+# assume directory build-tasks with task 'a'.  Task 'a' will display any globalArgs it was passed.
+# assume directory my-tasks with task 'b'.
+
+$ ptr run-task a
+Finished running task 'a' in 0.194 seconds
+
+$ ptr -q run-task a
+
+$ ptr -d "./my-tasks" run-task b
+Finished running task 'a' in 0.194 seconds
+
+$ ptr -q run-task a "arg1=pirate"
+Task 'a' was passed 'arg1' with value 'pirate'
+
+$ ptr -q run-task a "arg1=pirate" "nice_day=true"
+Task 'a' was passed 'arg1' with value 'pirate'
+Task 'a' was passed 'nice_day' with value 'true'
+```
+
+#### set-default-dir
