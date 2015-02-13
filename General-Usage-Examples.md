@@ -307,4 +307,4 @@ tested prod
 deployed prod
 ```
 
-I think that covers all the examples I felt were necessary to write.  If you think others would be helpful, just let me know.
+That covers all the examples I felt were necessary to write.  If you think others would be helpful, just let me know.
