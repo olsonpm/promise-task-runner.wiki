@@ -328,7 +328,7 @@ var ptm = new PromiseTaskManager()
     .gatherTasks('./tasks');
 ```
 
-####runTask
+#### - runTask
 ```
 runTask(string, opt object|null) -> Promise
 ```
