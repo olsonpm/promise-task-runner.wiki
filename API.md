@@ -189,7 +189,7 @@ A PromiseTaskContainer is just a wrapper for a collection of PromiseTasks.  It i
 
 ###Public constants
 #### - CIRCULAR_ERROR_MESSAGE
-**Description:** This is just a string which is used as the message when throwing an error for task circular dependencies.  It exists in case you want to handle circular dependency errors in a specific manner (as I did in ptr's CLI library).  This is a simpler alternative to creating publicly available inherited Error types.  Please see [checkForCircularDependencies](#checkForCircularDependencies) for more details.
+**Description:** This is just a string which is used as the message when throwing an error for task circular dependencies.  It exists in case you want to handle circular dependency errors in a specific manner (as I did in ptr's CLI library).  This is a simpler alternative to creating publicly available inherited Error types.  Please see [checkForCircularDependencies](#--checkforcirculardependencies) for more details.
 
 ###Prototyped methods
 #### - addTask
@@ -393,9 +393,26 @@ This should give you all the flexibility you need to manage multiple projects wi
 
 **Examples:**
 ```
-# assume directory build-tasks with task 'a'.  Task 'a' will display any globalArgs it was passed.
-# assume directory my-tasks with task 'b'.
+// ./tasks/tasklib.js
+var a = new PromiseTask()
+    .id('a')
+    .task(function() {
+        // logic to display global args
+    });
 
+module.exports = (new PromiseTaskContainer()).addTask(a);
+```
+```
+// ./my-tasks/tasklib.js
+var b = new PromiseTask()
+    .id('b')
+    .task(function() {
+        // just a regular old task
+    });
+
+module.exports = (new PromiseTaskContainer()).addTask(b);
+```
+```
 $ ptr run-task a
 Finished running task 'a' in 0.194 seconds
 
