@@ -84,7 +84,8 @@ Takes one of the following
 
 If anything else is given, an error is thrown.
 
-**Details:**  Dependencies are handled internally by calling bluebird's [Promise.all](https://github.com/petkaantonov/bluebird/blob/master/API.md#all---promise) function before the current task is ran.  For those unfamiliar, Promise.all runs the dependencies asynchronously.  If you need more complex logic (e.g. synchronous dependencies), please visit [this wiki section](https://github.com/olsonpm/promise-task-runner/wiki/General-Usage-Examples#complex-dependencies) which shows how to go about that.
+**Details:**  
+Dependencies are handled internally by calling bluebird's [Promise.all](https://github.com/petkaantonov/bluebird/blob/master/API.md#all---promise) function before the current task is ran.  For those unfamiliar, Promise.all runs the dependencies asynchronously.  If you need more complex logic (e.g. synchronous dependencies), please visit [this wiki section](https://github.com/olsonpm/promise-task-runner/wiki/General-Usage-Examples#complex-dependencies) which shows how to go about that.
 
 **Example:**  
 ```
@@ -197,7 +198,7 @@ addTask(PromiseTask) -> this
 **What it's for:**  
 Adds a task to this object's internal task list.
 
-**Details:**
+**Details:**  
 This method only expects a single argument, which must be of type PromiseTask and also have a unique ID.  If either of those requirements aren't met, an error is thrown.
 
 **Example:**
@@ -213,7 +214,7 @@ addTask(list of PromiseTask) -> this
 **What it's for:**  
 Adds the tasks to this object's internal task list.
 
-**Details:**
+**Details:**  
 addTasks takes one of the following 
 1) A comma separated list of PromiseTasks  
 2) An array of PromiseTasks  
