@@ -139,7 +139,7 @@ globalArgs() -> object
 globalArgs(object) -> this
 ```
 **What it's for:**  
-globalArgs is a generic name for an object intended to hold command line arguments made available to all tasks.  The reason I didn't call it 'commandLineArgs' is that the API is open for use programmatically, and not restricted to command line use.
+globalArgs is a generic name for an object intended to hold command line arguments made available to all tasks.  The reason I didn't call it 'commandLineArgs' is that the api is open for use programmatically, and not restricted to command line use.
 
 **Getter Info:** Returns an object literal representative of any command line arguments passed in.  
 **Setter Info:** Although this will tend to be for internal use, the setter takes in an object created via {} or Object and will throw an error otherwise.
@@ -185,7 +185,7 @@ TaskDependency exists to clarify intent of a task.  A PromiseTask represents a u
 
 ## PromiseTaskContainer
 **Summary:**  
-A PromiseTaskContainer is just a wrapper for a collection of PromiseTasks.  It is used by the PromiseTaskManager to collect all the available tasks within a directory.  It is also used by each task file to export its list of tasks in an organized, succinct manner.  Typically you will only use this class to export your tasks for the command line to use, however the API is open in case you want to access it programmatically.
+A PromiseTaskContainer is just a wrapper for a collection of PromiseTasks.  It is used by the PromiseTaskManager to collect all the available tasks within a directory.  It is also used by each task file to export its list of tasks in an organized, succinct manner.  Typically you will only use this class to export your tasks for the command line to use, however the api is open in case you want to access it programmatically.
 
 ###Public constants
 #### - CIRCULAR_ERROR_MESSAGE
