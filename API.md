@@ -36,10 +36,10 @@ The api should follow a very specific format.  Every constructor function (you c
 
 This api uses function properties that act both as setters and getters.  By not passing any parameters, you will get the property (or by passing in 'undefined').  By passing in a value, you call it as a setter and 'this' will be returned.  Most all properties will start out as null, with the exception being a few properties that default to empty collections.
 
-The CLI section is only informational.  I've chosen to not open up the CLI api as you can do everything you need via the existing classes.  The CLI itself is a simple wrapper along with code to configure the task directory.
+The cli section is only informational.  I've chosen to not open up the cli api as you can do everything you need via the existing classes.  The cli itself is a simple wrapper along with code to configure the task directory.
 
 ## PromiseTask (alias: TaskDependency)
-**Summary:** A PromiseTask is the building block of ptr.  A task should be generically thought of as "a unit of work", where its main usage tends to revolve around build processes.  It has a string id from which the CLI can call it by, a list of PromiseTask dependencies if any, a globalArgs object intended to store command line arguments, and a task function which actually does the work and may return either a value or a promise.
+**Summary:** A PromiseTask is the building block of ptr.  A task should be generically thought of as "a unit of work", where its main usage tends to revolve around build processes.  It has a string id from which the cli can call it by, a list of PromiseTask dependencies if any, a globalArgs object intended to store command line arguments, and a task function which actually does the work and may return either a value or a promise.
 
 ###Public properties
 #### - id
@@ -189,7 +189,7 @@ A PromiseTaskContainer is just a wrapper for a collection of PromiseTasks.  It i
 
 ###Public constants
 #### - CIRCULAR_ERROR_MESSAGE
-**Description:** This is just a string which is used as the message when throwing an error for task circular dependencies.  It exists in case you want to handle circular dependency errors in a specific manner (as I did in ptr's CLI library).  This is a simpler alternative to creating publicly available inherited Error types.  Please see [checkForCircularDependencies](#--checkforcirculardependencies) for more details.
+**Description:** This is just a string which is used as the message when throwing an error for task circular dependencies.  It exists in case you want to handle circular dependency errors in a specific manner (as I did in ptr's cli library).  This is a simpler alternative to creating publicly available inherited Error types.  Please see [checkForCircularDependencies](#--checkforcirculardependencies) for more details.
 
 ###Prototyped methods
 #### - addTask
