@@ -312,7 +312,7 @@ var ptm = new PromiseTaskManager()
 
 ###Prototyped methods
 
-####gatherTasks
+#### - gatherTasks
 ```
 gatherTasks(string) -> this
 ```
