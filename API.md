@@ -406,3 +406,57 @@ Task 'a' was passed 'nice_day' with value 'true'
 ```
 
 #### set-default-dir
+```
+set-default-dir [options] <taskDir>
+
+options
+-q, --quiet
+```
+**What it's for:**  
+This allows you to set the default ptr configuration for taskDir - which is the directory searched through when finding a task.
+
+**Non-option arguments:**  
+<taskDir>
+ - The new default configured directory
+
+**Options:**  
+quiet
+ - suppresses success message
+
+**Details:**  
+By default, taskDir is set to './tasks' which is hardcoded.  Once you set it though, the value gets written to a config.json file located in the installed ptr directory.
+
+**Example:**
+```
+$ ptr set-default-dir "./build-tasks"
+Default directory is now './build-tasks'
+```
+
+#### get-default-dir
+```
+get-default-dir
+```
+**What it's for:**  
+Displays the current default directory
+
+**Example:**
+```
+$ ptr get-default-dir
+Default task directory: ./build-tasks
+```
+
+#### get-active-dir
+```
+get-active-dir
+```
+**What it's for:**  
+Due to a configurable taskDir, along with some configurations taking priority over others, it is necessary to know exactly what ptr is will actively search when running "ptr run-task aTask".  This command will display the value and the location from where it's configured.
+
+**Details:**  
+In effort to keep information in one spot, please see [run-task](#run-task) for configuration details.
+
+**Example:**
+```
+$ ptr get-active-dir
+Task directory: './build-tasks' configured in 'package.json'
+```
