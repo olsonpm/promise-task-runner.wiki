@@ -301,7 +301,7 @@ taskContainer() -> PromiseTaskContainer
 taskContainer(PromiseTaskContainer) -> this
 ```
 **What it's for:**  
-You can think of PromiseTaskManager as a simple wrapper around PromiseTaskContainer, as there's not much to it.  Typically tasks are added to this collection via [gatherTasks](#gathertasks), however I'm leaving it open in case people want to add to this collection programmatically.
+You can think of PromiseTaskManager as a simple wrapper around PromiseTaskContainer, as there's not much to it.  Typically tasks are added to this collection via [gatherTasks](#--gathertasks), however I'm leaving it open in case people want to add to this collection programmatically.
 
 **Getter:** Returns the PromiseTaskContainer
 **Setter:** Sets the PromiseTaskContainer
