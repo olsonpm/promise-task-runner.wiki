@@ -26,7 +26,7 @@ $ ptr run-task -d "./my-tasks" scripts
 
 It is also configurable via an environment variable or a package.json property.  More details on configuration and the [cli in general can be found in the api](https://github.com/olsonpm/promise-task-runner/wiki/API#cli).
 
-## So Let's create a task
+## So let's create a task
 This example can be cloned
 ```
 git clone https://github.com/olsonpm/promise-task-runner-ex1.git
