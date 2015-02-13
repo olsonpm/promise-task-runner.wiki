@@ -31,7 +31,7 @@
       - [get-active-dir](#get-active-dir)
 
 ## Preface
-The api should follow a very specific format.  Every constructor function contains a summary explaining its purpose.  Every public facing property and method should have a signature, an explanation of its purpose, non-obvious details if any, and an example.  If I missed any information you feel should be here, please let me know.
+The api should follow a very specific format.  Every constructor function (you can think of them as classes) contains a summary explaining its purpose.  Every public facing property and method should have a signature, an explanation of its purpose, non-obvious details if any, and an example.  If I missed information you feel should be here, please let me know.
 
 This api uses function properties that act both as setters and getters.  By not passing any parameters, you will get the property (or by passing in 'undefined').  By passing in a value, you call it as a setter and 'this' will be returned.  Most all properties will start out as null, with the exception being a few properties that default to empty collections.
 
