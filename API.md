@@ -345,9 +345,14 @@ var taskResult = ptm.runTask('build', { env: 'prod' });
 
 ##CLI
 **Summary:**  
+The cli is your gateway to running tasks.  There also exist some commands to configure which directory the tasks live in.
+
 Most of the cli info can be easily referenced via
 ```
 $ ptr --help
+
+# Or per command
+$ ptr run-task --help
 ```
 However for continuity's sake, I feel it's also helpful to explain the cli here.
 
