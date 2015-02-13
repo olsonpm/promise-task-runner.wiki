@@ -1,4 +1,6 @@
 # API
+ - [Preface](#preface)
+
  - [PromiseTask](#promisetask-alias-taskdependency) (alias: TaskDependency)
     - [Public properties](#public-properties)
       - [id](#--id)
