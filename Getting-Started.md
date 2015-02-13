@@ -8,7 +8,7 @@ $ npm install --save-dev promise-task-runner
 ```
 
 ## A brief on how promise-task-runner is structured
-Ptr by default assumes a directory ./tasks which contains require'able javascript files.  It also assumes each file exports a PromiseTaskContainer e.g.
+Ptr by default assumes a directory ./tasks which contains require'able javascript files.  It also assumes each file exports a [PromiseTaskContainer](https://github.com/olsonpm/promise-task-runner/wiki/API#promisetaskcontainer) e.g.
 ```
 var ptc = new require('promise-task-runner').PromiseTaskContainer();
 module.exports = ptc;
@@ -24,7 +24,7 @@ $ # Or specify via command line
 $ ptr run-task -d "./my-tasks" scripts
 ```
 
-It is also configurable via an environment variable or a package.json property.  More details on configuration and the CLI in general can be found in the API.
+It is also configurable via an environment variable or a package.json property.  More details on configuration and the [cli in general can be found in the api](https://github.com/olsonpm/promise-task-runner/wiki/API#cli).
 
 ## So Let's create a task
 This example can be cloned
