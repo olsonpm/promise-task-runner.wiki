@@ -19,7 +19,7 @@
       - [checkForCircularDependencies](#--checkforcirculardependencies)
  - [PromiseTaskManager](#promisetaskmanager)
     - [Public properties](#public-properties-1)
-      - [taskContainer](#- taskcontainer)
+      - [taskContainer](#--taskcontainer)
     - [Prototyped methods](#--prototyped-methods-2)
       - [gatherTasks](#--gathertasks)
       - [runTask](#--runtask)
