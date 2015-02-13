@@ -7,7 +7,7 @@
       - [globalArgs](#--globalargs)
     - [Prototyped methods](#prototyped-methods)
       - [run](#--run)
- - [TaskDependency](#taskdependency)
+ - [TaskDependency](#taskdependency-alias-promisetask) (alias: PromiseTask)
  - [PromiseTaskContainer](#PromiseTaskContainer)
     - [Public constants](#public-constants)
       - [CIRCULAR_ERROR_MESSAGE](#--CIRCULAR_ERROR_MESSAGE)
