@@ -76,4 +76,4 @@ Finished running task 'copyHtml' in 0.192 seconds
 You have just conceived dev/index.html.
 
 ###Quick note
-The cli is built using [commander](https://github.com/tj/commander.js), so feel free to browse their library for any questions related to command-line usage.  For the most part "ptr -h" and "ptr <command> -h" should give you everything you need to know.
+The cli is built using [commander](https://github.com/tj/commander.js), so feel free to browse their library for any questions related to command-line usage.  For the most part "ptr -h" and "ptr &lt;command&gt; -h" should give you everything you need to know.
