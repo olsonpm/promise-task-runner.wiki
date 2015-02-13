@@ -363,16 +363,16 @@ options
 This is probably the only command you'll use.  It runs any task found in taskDir.  Only tasks which have been added to a PromiseTaskContainer and exported may be called via the command line.  To see how that's done, see the example below.
 
 **Non-option arguments:**  
-taskName
- - The id of the task to run
-globalTaskArgs
- - Variadic, space-delimited argument in the format name=val.  See example below.
+taskName  
+ \- The id of the task to run  
+globalTaskArgs  
+ \- Variadic, space-delimited argument in the format name=val.  Examples available below.
 
 **Options:**  
-task-dir
- - Manually overrides any configured taskDir value.
-quiet
- - Won't display a success message
+task-dir  
+ \- Manually overrides any configured taskDir value.
+quiet  
+ \- Won't display a success message
 
 **Details:**  
 Most the above should be self-explanatory, so I'll explain the taskDir configuration logic as it's not obvious.  There are 3 locations where taskDir can be configured - in ascending priority: cli (Default), environment variable, package.json.  The cli allows you to modify its default, and expects you to modify either the package.json or environment variable if you choose to do so.  The environment variable should be named 'PROMISETASKRUNNER_taskDir'.  The package.json object should look like the following:
@@ -416,12 +416,12 @@ options
 This allows you to set the default ptr configuration for taskDir - which is the directory searched through when finding a task.
 
 **Non-option arguments:**  
-<taskDir>
- - The new default configured directory
+taskDir  
+ \- The new default configured directory
 
 **Options:**  
-quiet
- - suppresses success message
+quiet  
+ \- suppresses success message
 
 **Details:**  
 By default, taskDir is set to './tasks' which is hardcoded.  Once you set it though, the value gets written to a config.json file located in the installed ptr directory.
