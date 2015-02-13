@@ -293,7 +293,7 @@ PromiseTaskManager encapsulates the simple management of gathering all the tasks
 
 ###Public properties
 
-####taskContainer
+#### - taskContainer
 ```
 taskContainer() -> PromiseTaskContainer
 taskContainer(PromiseTaskContainer) -> this
