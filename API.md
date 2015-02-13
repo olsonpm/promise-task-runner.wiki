@@ -20,7 +20,7 @@
  - [PromiseTaskManager](#promisetaskmanager)
     - [Public properties](#public-properties-1)
       - [taskContainer](#--taskcontainer)
-    - [Prototyped methods](#--prototyped-methods-2)
+    - [Prototyped methods](#prototyped-methods-2)
       - [gatherTasks](#--gathertasks)
       - [runTask](#--runtask)
   - [CLI](#cli)
