@@ -253,6 +253,8 @@ var preDeploy = new TaskDependency()
             });
     });
 ```
+The above just uses promise language to say "first build, then test and return the result of test"
+
 A few things are important to note here.
  - Essentially you are declaring a dependency within a task by doing this.  Ptr comes with a feature that detects circular dependencies before running any tasks.  It is only capable of checking declared dependencies though, not those built within task functions - so be aware that you now have the power to shoot your own foot.
  - It was difficult for me to think of an example that was simple enough to introduce the feature yet didn't result in a reader scratching their head saying, "but why?".  I know this is a new feature introduced in Gulp 4 because there are legitimate uses, but those tend to be more complex edge cases and thus you may never need it.
@@ -271,6 +273,8 @@ var deploy = new PromiseTask()
 
 ptc.addTasks(build, test, deploy);
 ```
+Notice preDeploy listed as a dependency - after all it really just is a task.
+
 Another important note
  - There's nothing to stop you from foregoing the 'preDeploy' task and writing 'deploy' like the following:
 ```
