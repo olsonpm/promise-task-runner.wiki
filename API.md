@@ -1,36 +1,35 @@
 # API
  - [Preface](#preface)
-
  - [PromiseTask](#promisetask-alias-taskdependency) (alias: TaskDependency)
-  - [Public properties](#public-properties)
-   - [id](#--id)
-   - [dependencies](#--dependencies)
-   - [task](#--task)
-   - [globalArgs](#--globalargs)
-  - [Prototyped methods](#prototyped-methods)
-   - [run](#--run)
+   - [Public properties](#public-properties)
+     - [id](#--id)
+     - [dependencies](#--dependencies)
+     - [task](#--task)
+     - [globalArgs](#--globalargs)
+   - [Prototyped methods](#prototyped-methods)
+     - [run](#--run)
  - [TaskDependency](#taskdependency-alias-promisetask) (alias: PromiseTask)
  - [PromiseTaskContainer](#promisetaskcontainer)
-  - [Public constants](#public-constants)
-   - [CIRCULAR_ERROR_MESSAGE](#--circular_error_message)
-  - [Prototyped methods](#prototyped-methods-1)
-   - [addTask](#--addtask)
-   - [addTasks](#--addtasks)
-   - [getTask](#--gettask)
-   - [gatherContainers](#--gathercontainers)
-   - [checkForCircularDependencies](#--checkforcirculardependencies)
+   - [Public constants](#public-constants)
+     - [CIRCULAR_ERROR_MESSAGE](#--circular_error_message)
+   - [Prototyped methods](#prototyped-methods-1)
+     - [addTask](#--addtask)
+     - [addTasks](#--addtasks)
+     - [getTask](#--gettask)
+     - [gatherContainers](#--gathercontainers)
+     - [checkForCircularDependencies](#--checkforcirculardependencies)
  - [PromiseTaskManager](#promisetaskmanager)
-  - [Public properties](#public-properties-1)
-   - [taskContainer](#--taskcontainer)
-  - [Prototyped methods](#prototyped-methods-2)
-   - [gatherTasks](#--gathertasks)
-   - [runTask](#--runtask)
+   - [Public properties](#public-properties-1)
+     - [taskContainer](#--taskcontainer)
+   - [Prototyped methods](#prototyped-methods-2)
+     - [gatherTasks](#--gathertasks)
+     - [runTask](#--runtask)
  - [CLI](#cli)
-    - [Commands](#commands)
-      - [run-task](#run-task)
-      - [set-default-dir](#set-default-dir)
-      - [get-default-dir](#get-default-dir)
-      - [get-active-dir](#get-active-dir)
+   - [Commands](#commands)
+     - [run-task](#run-task)
+     - [set-default-dir](#set-default-dir)
+     - [get-default-dir](#get-default-dir)
+     - [get-active-dir](#get-active-dir)
 
 ## Preface
 The api should follow a very specific format.  Every constructor function (you can think of them as classes) contains a summary explaining its purpose.  Every public facing property and method should have a signature, an explanation of its purpose, non-obvious details if any, and an example.  If I missed information you feel should be here, please let me know.
@@ -40,7 +39,7 @@ This api uses function properties that act both as setters and getters.  By not 
 The CLI section is only informational.  I've chosen to not open up the CLI api as you can do everything you need via the existing classes.  The CLI itself is a simple wrapper along with code to configure the task directory.
 
 ## PromiseTask (alias: TaskDependency)
-**Summary:** A PromiseTask is the building block of ptr.  A task should be generically thought of as "a unit of work", where its main usage tends to revolve around build processes.  It has a string id from which the CLI can call it by, a list of PromiseTask dependencies if any, a globalArgs object intended to store command line arguments, and a task function which may return either a value or a promise.
+**Summary:** A PromiseTask is the building block of ptr.  A task should be generically thought of as "a unit of work", where its main usage tends to revolve around build processes.  It has a string id from which the CLI can call it by, a list of PromiseTask dependencies if any, a globalArgs object intended to store command line arguments, and a task function which actually does the work and may return either a value or a promise.
 
 ###Public properties
 #### - id
