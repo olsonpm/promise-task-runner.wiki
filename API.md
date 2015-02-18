@@ -265,8 +265,8 @@ Anything else will cause an error to be thrown.  An error will also be thrown if
 **Example:**
 ```
 // assume ./scripts.js and ./img.js are files which export PromiseTaskContainer's
-var myTasks = new PromiseTaskContainer();
-var allPromiseTasks = myTasks.gatherContainers(
+var allPromiseTasks = (new PromiseTaskContainer())
+    .gatherContainers(
         require('./scripts')
         , require('./img')
     );
