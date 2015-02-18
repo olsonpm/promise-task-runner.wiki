@@ -264,8 +264,12 @@ Anything else will cause an error to be thrown.  An error will also be thrown if
 
 **Example:**
 ```
-// assume dirPtc which represents a all the PromiseTaskContainers exported within a directory
-var allPromiseTasks = (new PromiseTaskContainer()).gatherContainers(dirPtc);
+// assume ./scripts.js and ./img.js are files which export PromiseTaskContainer's
+var myTasks = new PromiseTaskContainer();
+var allPromiseTasks = myTasks.gatherContainers(
+        require('./scripts')
+        , require('./img')
+    );
 ```
 
 #### - checkForCircularDependencies
