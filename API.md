@@ -358,7 +358,7 @@ $ ptr --help
 # Or per command
 $ ptr run-task --help
 ```
-However for continuity's sake, I feel it's also helpful to explain the cli here.
+However for continuity's sake, I feel it's helpful to explain the cli here.
 
 ###Commands
 
